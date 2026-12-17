@@ -20,7 +20,7 @@ body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direc
 main{max-width:420px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 h1,#ff,#gerar,#res b,#ring{font-family:"Chakra Petch",system-ui,sans-serif}
-h1{font-size:34px;line-height:1;margin:0}
+h1{font-size:28px;line-height:1;margin:0}
 p{color:var(--dim);margin:6px 0 0;font-size:13px}
 #ring{--n:0;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;background:radial-gradient(closest-side,var(--bg) 82%,transparent 84%),conic-gradient(var(--pink) calc(var(--n)*1%),var(--line) 0)}
 label{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:17px 16px;margin-bottom:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.25s}
@@ -41,8 +41,19 @@ nav button[aria-pressed=true]{background:linear-gradient(135deg,var(--vio),#5b35
 #res{color:var(--dim)}
 #res div{display:grid;grid-template-columns:1fr auto;padding:13px 16px;margin-bottom:8px;background:var(--card);border-radius:12px;color:var(--txt)}
 #res div::after{content:"";grid-column:1/-1;height:5px;margin-top:8px;border-radius:5px;background:linear-gradient(90deg,var(--vio),var(--pink)) 0/var(--v) 100% no-repeat var(--line)}
-#toast{position:fixed;top:0;left:0;right:0;z-index:5;margin:calc(12px + env(safe-area-inset-top)) auto 0;width:min(340px,calc(100% - 32px));text-align:center;padding:16px 20px;border-radius:16px;background:#0b0910;border:2px solid var(--vio);color:#fff;font-weight:700;box-shadow:0 8px 30px #000a;transform:translateY(-200%);visibility:hidden;transition:.25s}
-#toast.on{transform:none;visibility:visible}
+#toast{position:fixed;top:0;left:0;right:0;z-index:8;margin:calc(10px + env(safe-area-inset-top)) auto 0;width:min(340px,calc(100% - 28px));display:flex;gap:12px;align-items:center;padding:13px 16px 15px;border-radius:16px;background:#0b0910f5;border:1px solid var(--vio);box-shadow:0 12px 32px #000b,0 0 24px #8b6cff40;overflow:hidden;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(-130%) scale(.96);transition:.35s cubic-bezier(.2,.9,.3,1.15)}
+#toast.on{opacity:1;visibility:visible;transform:none}
+#toast i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--vio),var(--pink))}
+#toast i::before{content:"\2713"}
+#toast[data-t=off] i{background:#2a2246;color:var(--dim)}
+#toast[data-t=off] i::before{content:"\2013"}
+#toast[data-t=warn] i{background:#4a3a1a;color:#ffc857}
+#toast[data-t=warn] i::before{content:"!"}
+#toast b{display:block;font-size:15px;line-height:1.2}
+#toast small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+#toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--vio),var(--pink));transform-origin:left;transform:scaleX(0)}
+#toast.on::after{animation:tm 2.4s linear forwards}
+@keyframes tm{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -75,11 +86,34 @@ button:disabled{opacity:.7}
 #spin.ok{animation:none;border-color:var(--vio);background:#251a4d}
 #spin.ok::after{content:"\2713"}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 24px #8b6cff66}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#2a2246;color:var(--vio);font-style:normal;transition:.25s}
+.ic svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+label>span{flex:1}
+label:has(:checked) .ic{background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff}
+label{padding:14px 16px;gap:14px;justify-content:flex-start;animation:in .3s both}
+label input{margin-left:auto}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 2px;font-size:12px}
+nav svg{width:20px;height:20px}
+#tabhead{margin-bottom:14px;animation:in .3s both}
+#tabhead .sub{margin:2px 0 0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+#res .rh{margin:0 0 10px;color:var(--dim);font-size:14px}
+#res .rh strong{color:var(--txt)}
+#res div{padding:14px 16px 16px;border:1px solid var(--line);animation:in .35s both;animation-delay:var(--d)}
+#res div .n{display:flex;align-items:baseline;gap:3px}
+#res div .n b{font-size:24px;line-height:1;background:linear-gradient(90deg,var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+#res div .n em{font-style:normal;font-size:12px;color:var(--dim)}
+#res div::after{height:12px;margin-top:12px;border-radius:12px;filter:drop-shadow(0 0 6px #8b6cff99);animation:fill 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);background:repeating-linear-gradient(90deg,#ffffff26 0 1px,transparent 1px 25%) 0 0/100% 100% no-repeat,linear-gradient(90deg,var(--vio),var(--pink)) 0 0/var(--v) 100% no-repeat,#0b0910}
+@keyframes fill{from{background-size:100% 100%,0 100%,auto}}
 </style>
 </head>
 <body>
 <div id="area"><main>
-<header><div><h1>Miragem</h1><p id="status">Nenhuma função ativa</p></div><div id="ring">0</div></header>
+<header><div class="brand"><img src="icon-192.png" alt="" width="52" height="52"><div><h1>Miragem</h1><p id="status">Nenhuma função ativa</p></div></div><div id="ring">0</div></header>
 <section id="sensi">
 <h2>Gerador de Sensi</h2><p class="sub">Sensi para o seu celular</p>
 <div class="box">
@@ -90,31 +124,38 @@ button:disabled{opacity:.7}
 </div>
 <div id="res" aria-live="polite"></div>
 </section>
+<div id="tabhead"><h2></h2><p class="sub"></p></div>
 <div id="list"></div>
 <button id="ff">Aplicar configurações</button>
 <button id="selt">Selecionar tudo</button>
 <button id="otim">Otimizar agora</button>
 <div id="ov" hidden role="status" aria-live="polite"><div class="card"><div id="spin"></div><b id="ovt"></b><small id="ovd"></small></div></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" data-t="ok"><i></i><div><b></b><small></small></div></div>
 </main></div>
 <nav id="nav"></nav>
 <script>
+const IC={
+Mira:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
+Sensi:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+Sistema:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+Boost:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'};
 const menus={
-"Mira":[["Precisão","Ajuste fino da mira"],["Estabilidade","Controle do recuo"],["Mira suave","Movimento mais macio"],["Foco no alvo","Melhora o acompanhamento"],["Puxada leve","Facilita subir a mira"]],
-"Boost":[["Limpar dados","Remove dados temporários dos apps"],["Limpar cache","Libera espaço de armazenamento"],["Liberar RAM","Mais memória para o jogo"],["Modo desempenho","Prioriza processador e gráficos"],["Priorizar rede","Dá preferência à conexão do jogo"],["Otimizar GPU","Ajusta o processamento gráfico"]],
+"Mira":[["Precisão","Ajuste fino da mira"],["Estabilidade","Controle do recuo"],["Mira suave","Movimento mais macio"],["Foco no alvo","Melhora o acompanhamento"],["Puxada leve","Facilita subir a mira"],["Ajuste de arraste","Melhora o deslize do dedo"],["Centralizar mira","Mantém a mira no centro"],["Calibração fina","Corrige pequenos desvios"]],
 "Sensi":[],
-"Sistema":[["Boneco lento","Inimigos mais lentos"],["Sem input lag","Resposta mais rápida ao toque"],["Estabilizar ping","Conexão mais constante"]]};
+"Boost":[["Limpar dados","Remove dados temporários dos apps"],["Limpar cache","Libera espaço de armazenamento"],["Liberar RAM","Mais memória para o jogo"],["Modo desempenho","Prioriza processador e gráficos"],["Priorizar rede","Dá preferência à conexão do jogo"],["Otimizar GPU","Ajusta o processamento gráfico"],["Otimizar armazenamento","Organiza os arquivos do jogo"]],
+"Sistema":[["Boneco lento","Inimigos mais lentos"],["Sem input lag","Resposta mais rápida ao toque"],["Estabilizar ping","Conexão mais constante"],["Prioridade de toque","Toque com resposta imediata"],["Sincronizar quadros","Alinha a tela com o jogo"]]};
 const opts=Object.values(menus).flat();
 const list=document.getElementById("list");
 opts.forEach(([nome,desc])=>{
   const l=document.createElement("label");
-  l.innerHTML=`<span><b>${nome}</b><small>${desc}</small></span><input type="checkbox">`;
+  const mm=Object.keys(menus).find(k=>menus[k].some(o=>o[0]===nome));
+  l.innerHTML=`<i class="ic">${IC[mm]}</i><span><b>${nome}</b><small>${desc}</small></span><input type="checkbox">`;
   list.appendChild(l);
   l.dataset.m=Object.keys(menus).find(k=>menus[k].some(o=>o[0]===nome));
 
   l.querySelector("input").addEventListener("change",e=>{
     if(l.dataset.m==="Boost")return;
-    avisar(nome+(e.target.checked?" ativado":" desativado"));
+    avisar(nome,e.target.checked?"Ativado com sucesso":"Desativado",e.target.checked?"ok":"off");
     const q=[...list.querySelectorAll(":checked")].filter(c=>c.closest("label").dataset.m!=="Boost").length;
     $("ring").textContent=q;$("ring").style.setProperty("--n",q*100/(opts.length-menus.Boost.length));
     $("status").textContent=q?q+(q>1?" funções ativas":" função ativa"):"Nenhuma função ativa";
@@ -122,11 +163,18 @@ opts.forEach(([nome,desc])=>{
 });
 const $=id=>document.getElementById(id);
 let some;
-function avisar(s){
-  const a=$("toast");a.textContent=s;a.classList.add("on");
-  clearTimeout(some);some=setTimeout(()=>a.classList.remove("on"),2000);
+function avisar(t,sub="",tipo="ok"){
+  const a=$("toast");
+  a.dataset.t=tipo;a.children[1].children[0].textContent=t;a.children[1].children[1].textContent=sub;
+  a.classList.remove("on");void a.offsetWidth;a.classList.add("on");
+  if(tipo==="ok"&&navigator.vibrate)navigator.vibrate(15);
+  clearTimeout(some);some=setTimeout(()=>a.classList.remove("on"),2400);
 }
+$("toast").onclick=()=>$("toast").classList.remove("on");
+const TH={Mira:["Mira","Ajustes de precisão e controle"],Sistema:["Sistema","Ajustes de resposta e conexão"],Boost:["Boost","Escolha o que otimizar e aplicar"]};
 function abrir(m){
+  const t=TH[m];$("tabhead").hidden=!t;
+  if(t){$("tabhead").children[0].textContent=t[0];$("tabhead").children[1].textContent=t[1];}
   [...$("nav").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===m));
   $("res").scrollTop=0;
   $("sensi").hidden=m!=="Sensi";
@@ -136,7 +184,7 @@ function abrir(m){
 }
 Object.keys(menus).forEach(m=>{
   const b=document.createElement("button");
-  b.textContent=m;b.onclick=()=>abrir(m);$("nav").appendChild(b);
+  b.innerHTML=IC[m]+"<span>"+m+"</span>";b.onclick=()=>abrir(m);$("nav").appendChild(b);
 });
 const L=(p,s)=>s.split(",").map(x=>p+x.trim());
 const cel={
@@ -188,10 +236,10 @@ $("gerar").onclick=()=>{
   passos.forEach((t,i)=>setTimeout(()=>{const p=$("ps");if(p)p.textContent=t;},i*650));
   setTimeout(()=>{
     let h=7+e;for(const c of $("cel").value)h=(h*31+c.charCodeAt(0))>>>0;
-    $("res").innerHTML=["Geral","Ponto vermelho","Mira 2x","Mira 4x","Mira AWM","Olhadinha"].map(n=>{
+    $("res").innerHTML=`<p class="rh">Sensi para <strong>${$("cel").value}</strong> · estilo ${["Rápida","Equilíbrio","Controle"][e]}</p>`+["Geral","Ponto vermelho","Mira 2x","Mira 4x","Mira AWM","Olhadinha"].map((n,i)=>{
       h=(Math.imul(h,1664525)+1013904223)>>>0;
       const v=[170,140,110][e]+(h>>>8)%31;
-      return `<div style="--v:${v/2}%"><span>${n}</span><b>${v}</b></div>`;
+      return `<div style="--v:${v/2}%;--d:${i*90}ms"><span>${n}</span><span class="n"><b>${v}</b><em>/200</em></span></div>`;
     }).join("");
     g.disabled=false;
   },1950);
@@ -209,7 +257,7 @@ $("ff").onclick=()=>carregar(["Aplicando configurações…","Otimizando…"],"A
 const boost=()=>[...list.children].filter(l=>l.dataset.m==="Boost");
 $("otim").onclick=()=>{
   const sel=boost().filter(l=>l.querySelector("input").checked),n=sel.length;
-  if(!n){avisar("Selecione ao menos uma opção");return;}
+  if(!n){avisar("Nenhuma opção marcada","Marque o que deseja otimizar","warn");return;}
   carregar(sel.map(l=>l.querySelector("b").textContent+"…"),"Aplicado",n+(n>1?" otimizações aplicadas":" otimização aplicada"),Math.max(350,Math.min(800,3600/n)));
 };
 $("selt").onclick=()=>{
